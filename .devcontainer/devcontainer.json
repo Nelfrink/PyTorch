@@ -1,0 +1,27 @@
+{
+    "name": "PyTorch CUDA 13 (2080ti)",
+    // Using the latest NGC image as of late 2025
+    "image": "nvcr.io/nvidia/pytorch:25.12-py3",
+    
+    "runArgs": [
+        "--gpus", "all",
+        "--shm-size", "8gb" // Essential for PyTorch DataLoader (shared memory)
+    ],
+    
+    "containerEnv": {
+        "NVIDIA_VISIBLE_DEVICES": "all",
+        "NVIDIA_DRIVER_CAPABILITIES": "compute,utility"
+    },
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance"
+            ]
+        }
+    },
+
+    // Optional: Use a non-root user for security (the NGC image uses root by default)
+    "remoteUser": "root"
+}
